@@ -1,11 +1,11 @@
 ---
 name: add-photos
-description: Add a trip's travel photos to the /photos/ page from a folder of originals. Use when the user wants to add photos / a trip / travel pictures to the website. Confirms trip details, runs scripts/add_photos.py (resize, strip metadata, upload to Cloudflare R2, append to data/photos.yaml), previews with hugo serve -D, and commits only data/photos.yaml.
+description: Add a trip's travel photos to the /travel-diary/ page from a folder of originals. Use when the user wants to add photos / a trip / travel pictures to the website. Confirms trip details, runs scripts/add_photos.py (resize, strip metadata, upload to Cloudflare R2, append to data/photos.yaml), previews with hugo serve -D, and commits only data/photos.yaml.
 ---
 
 # Add Photos
 
-Add one trip to the `/photos/` page from a folder of original photos. Khayrul is new to this tooling: do the work yourself, and explain each result in plain English (what happened, what he should check next).
+Add one trip to the Travel Diary page (`/travel-diary/`) from a folder of original photos. Khayrul is new to this tooling: do the work yourself, and explain each result in plain English (what happened, what he should check next).
 
 How it fits together:
 
@@ -77,14 +77,14 @@ Afterwards, add any captions from Phase 2 to the new entry in `data/photos.yaml`
 
 1. If something already answers on port 1313 (`curl -s http://localhost:1313 >/dev/null`), reuse it if it is this site's hugo server; otherwise kill the stale process (`lsof -ti :1313 | xargs kill`) first.
 2. Start in background: `hugo serve -D`
-3. Open `http://localhost:1313/photos/` in the browser tool and check:
+3. Open `http://localhost:1313/travel-diary/` in the browser tool and check:
    - The new trip's dot is on the map at the right place.
    - The trip shows on the timeline under the right year, with thumbnails loading (no broken images).
    - Clicking a thumbnail opens the lightbox with the full photo.
 4. Take a screenshot and show it to the user. If the browser tool is not available, fall back to headless Chrome (no lightbox check):
    ```bash
    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu \
-     --screenshot=/tmp/qa-photos.png --window-size=1440,2400 http://localhost:1313/photos/
+     --screenshot=/tmp/qa-photos.png --window-size=1440,2400 http://localhost:1313/travel-diary/
    ```
 5. Anything wrong → fix → re-check. When clean, stop the server (`lsof -ti :1313 | xargs kill`).
 

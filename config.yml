@@ -16,8 +16,8 @@ menu:
         - name: Papers
           url: papers/
           weight: 2
-        - name: Photos
-          url: photos/
+        - name: Travel Diary
+          url: travel-diary/
           weight: 3
         - name: Blog
           url: https://medium.com/@khayrul-rules
@@ -67,8 +67,8 @@ params:
             #   url: CV.pdf
             - name: Papers
               url: papers/
-            - name: Photos
-              url: photos/
+            - name: Travel Diary
+              url: travel-diary/
             - name: Tags
               url: tags/
             - name: Archive
