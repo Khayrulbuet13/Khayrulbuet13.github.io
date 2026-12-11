@@ -1,0 +1,244 @@
+{{- define "main" }}
+{{- $base := site.Params.photosBaseURL | default "" | relURL }}
+{{- $trips := hugo.Data.photos.trips | default slice }}
+
+<article class="post-single photos-page">
+  <header class="post-header">
+    <h1 class="post-title">{{ .Title }}</h1>
+  </header>
+
+  {{- if .Content }}
+  <div class="post-content">
+    {{ .Content }}
+  </div>
+  {{- end }}
+
+  {{- if not $trips }}
+  <p class="photos-empty">First trip coming soon.</p>
+  {{- else }}
+  <link rel="stylesheet" href="{{ "vendor/leaflet/leaflet.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "vendor/photoswipe/photoswipe.css" | relURL }}">
+
+  {{- $years := slice }}
+  {{- range $trips }}
+  {{- $years = $years | append .year }}
+  {{- end }}
+  {{- $years = sort (uniq $years) "value" "desc" }}
+
+  {{- /* ColorBrewer OrRd, pale to deep: sequential so year order reads at a glance, and safe for color-blind readers. */}}
+  {{- $palette := slice "#fdbb84" "#fc8d59" "#ef6548" "#d7301f" "#b30000" }}
+  {{- $newest := index $years 0 }}
+  {{- $oldest := index $years (sub (len $years) 1) }}
+  {{- /* A 10-year floor keeps one-year-old trips nearly as deep as this year's. */}}
+  {{- $span := math.Max 10 (sub $newest $oldest) }}
+
+  <div id="photos-map" class="photos-map" aria-label="Map of trips"></div>
+  {{- if gt (len $years) 1 }}
+  <div class="photos-legend" aria-hidden="true">
+    <span>Older</span>
+    {{- range $palette }}<i style="background: {{ . | safeCSS }}"></i>{{ end }}
+    <span>Newer</span>
+  </div>
+  {{- end }}
+
+  {{- $points := slice }}
+  <div class="photos-timeline">
+    {{- range $i, $year := $years }}
+    {{- $yearTrips := sort (where $trips "year" $year) "date" "desc" }}
+    {{- $photoCount := 0 }}
+    {{- range $yearTrips }}{{ $photoCount = add $photoCount (len .photos) }}{{ end }}
+    {{- $tripCount := len $yearTrips }}
+    {{- $step := math.Round (mul 4.0 (div (float (sub $newest $year)) $span)) | int }}
+    {{- $color := index $palette (sub 4 (math.Min 4 $step | int)) }}
+    <details class="photos-year" style="--year-color: {{ $color | safeCSS }}"{{ if lt $i 5 }} open{{ end }}>
+      <summary>
+        <h2 class="photos-year-label">{{ $year }}</h2>
+        <span class="photos-year-count">
+          {{- $tripCount }} {{ cond (eq $tripCount 1) "trip" "trips" }} · {{ $photoCount }} {{ cond (eq $photoCount 1) "photo" "photos" -}}
+        </span>
+      </summary>
+
+      {{- $months := slice }}
+      {{- range $yearTrips }}{{ $months = $months | append (string .date) }}{{ end }}
+      {{- range sort (uniq $months) "value" "desc" }}
+      {{- $month := . }}
+      {{- $monthTrips := where $yearTrips "date" $month }}
+      {{- $monthLabel := printf "More from %v" $year }}
+      {{- if eq (len $month) 7 }}{{ $monthLabel = time.AsTime (printf "%s-01" $month) | time.Format "January" }}{{ end }}
+      <section class="photos-month">
+        <h3 class="photos-month-label">{{ $monthLabel }}</h3>
+        <div class="photos-grid">
+          {{- range $monthTrips }}
+          {{- $id := printf "%v-%s" $year .slug }}
+          {{- $dateLabel := string .date }}
+          {{- if eq (len $dateLabel) 7 }}{{ $dateLabel = time.AsTime (printf "%s-01" $dateLabel) | time.Format "January 2006" }}{{ end }}
+          {{- $points = $points | append (dict "id" $id "place" .place "year" $year "date" $dateLabel "lat" .lat "lon" .lon "color" $color) }}
+          {{- $place := .place }}
+          {{- $path := .path }}
+          {{- range $k, $p := .photos }}
+          {{- $src := printf "%s%s/%s" $base $path $p.file }}
+          {{- $scale := math.Min 1.0 (div 600.0 (math.Max $p.w $p.h)) }}
+          {{- $caption := $place }}{{ with $p.caption }}{{ $caption = printf "%s · %s" $place . }}{{ end }}
+          <figure class="photos-cell">
+            <a href="{{ $src }}.webp" data-pswp-width="{{ $p.w }}" data-pswp-height="{{ $p.h }}" data-cropped="true"
+              data-trip="{{ $id }}" data-caption="{{ $caption }}" title="{{ $caption }}"{{ if eq $k 0 }} id="{{ $id }}"{{ end }}>
+              <img src="{{ $src }}_t.webp" alt="{{ $caption }}"
+                width="{{ math.Round (mul $p.w $scale) | int }}" height="{{ math.Round (mul $p.h $scale) | int }}"
+                loading="lazy" decoding="async">
+            </a>
+            <figcaption aria-hidden="true">{{ replace $place " National Park" " NP" }}</figcaption>
+          </figure>
+          {{- end }}
+          {{- end }}
+        </div>
+      </section>
+      {{- end }}
+    </details>
+    {{- end }}
+  </div>
+
+  <script type="application/json" id="photos-map-data">{{ $points | jsonify | safeJS }}</script>
+  <script src="{{ "vendor/leaflet/leaflet.js" | relURL }}"></script>
+  <script>
+    (function () {
+      function goTo(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        var year = el.closest('details');
+        if (year) year.open = true;
+        var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        (el.closest('.photos-month') || el).scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+        history.replaceState(null, '', '#' + id);
+        // A month mixes several trips, so outline the ones this link points to.
+        document.querySelectorAll('.photos-flash').forEach(function (a) { a.classList.remove('photos-flash'); });
+        document.querySelectorAll('[data-trip="' + id + '"]').forEach(function (a) {
+          void a.offsetWidth;
+          a.classList.add('photos-flash');
+        });
+      }
+
+      // Browsers do not reliably open a closed <details> when its child is the URL fragment.
+      function openFromHash() {
+        if (location.hash.length > 1) goTo(decodeURIComponent(location.hash.slice(1)));
+      }
+      window.addEventListener('hashchange', openFromHash);
+      openFromHash();
+
+      var trips = JSON.parse(document.getElementById('photos-map-data').textContent);
+      var mapEl = document.getElementById('photos-map');
+      if (!trips.length || typeof L === 'undefined') {
+        mapEl.hidden = true;
+        return;
+      }
+
+      var places = {};
+      trips.forEach(function (t) {
+        (places[t.place] = places[t.place] || []).push(t);
+      });
+
+      var map = L.map(mapEl, { scrollWheelZoom: false, worldCopyJump: true });
+      // CARTO serves only "API KEY REQUIRED" tiles without a key (since Sep 2026), so fall back to OSM.
+      var cartoKey = {{ site.Params.cartoKey | default "" }};
+      if (cartoKey) {
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=' + encodeURIComponent(cartoKey), {
+          attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+          subdomains: 'abcd',
+          maxZoom: 19
+        }).addTo(map);
+      } else {
+        mapEl.classList.add('photos-map-osm');
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap contributors',
+          maxZoom: 19
+        }).addTo(map);
+      }
+
+      // Only zoom on scroll after the user clicks the map, so the page scroll is not trapped.
+      map.on('click', function () { map.scrollWheelZoom.enable(); });
+      map.on('mouseout', function () { map.scrollWheelZoom.disable(); });
+
+      var bounds = [];
+      Object.keys(places).forEach(function (name) {
+        var visits = places[name];
+        var lat = 0, lon = 0;
+        visits.forEach(function (v) { lat += v.lat; lon += v.lon; });
+        lat /= visits.length;
+        lon /= visits.length;
+        bounds.push([lat, lon]);
+
+        var radius = Math.min(6 + 3 * Math.sqrt(visits.length - 1), 14);
+        // Visits are newest first, so a place takes the color of its latest trip.
+        var dot = L.circleMarker([lat, lon], {
+          radius: radius,
+          color: '#ffffff',
+          weight: 1.5,
+          fillColor: visits[0].color,
+          fillOpacity: 0.95,
+          className: 'photos-dot'
+        }).addTo(map);
+        dot.bindTooltip(name, { direction: 'top', offset: [0, -radius] });
+
+        if (visits.length === 1) {
+          dot.on('click', function () { goTo(visits[0].id); });
+          return;
+        }
+
+        var box = document.createElement('div');
+        box.className = 'photos-popup';
+        var title = document.createElement('strong');
+        title.textContent = name;
+        box.appendChild(title);
+        var list = document.createElement('ul');
+        visits.forEach(function (v) {
+          var li = document.createElement('li');
+          var a = document.createElement('a');
+          a.href = '#' + v.id;
+          a.textContent = v.date;
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            map.closePopup();
+            goTo(v.id);
+          });
+          li.appendChild(a);
+          list.appendChild(li);
+        });
+        box.appendChild(list);
+        dot.bindPopup(box);
+      });
+
+      map.fitBounds(bounds, { padding: [30, 30], maxZoom: 8 });
+    })();
+  </script>
+  <script type="module">
+    import PhotoSwipeLightbox from {{ "vendor/photoswipe/photoswipe-lightbox.esm.min.js" | relURL }};
+
+    const lightbox = new PhotoSwipeLightbox({
+      gallery: '.photos-grid',
+      children: 'a',
+      bgOpacity: 1,
+      pswpModule: () => import({{ "vendor/photoswipe/photoswipe.esm.min.js" | relURL }})
+    });
+
+    lightbox.on('uiRegister', () => {
+      lightbox.pswp.ui.registerElement({
+        name: 'photo-caption',
+        order: 9,
+        isButton: false,
+        appendTo: 'root',
+        onInit: (el, pswp) => {
+          pswp.on('change', () => {
+            const link = pswp.currSlide.data.element;
+            const text = (link && link.dataset.caption) || '';
+            el.textContent = text;
+            el.hidden = !text;
+          });
+        }
+      });
+    });
+
+    lightbox.init();
+  </script>
+  {{- end }}
+</article>
+
+{{- end }}{{/* end main */}}

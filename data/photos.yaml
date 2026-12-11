@@ -1,0 +1,517 @@
+trips:
+- year: 2026
+  place: "Lake Tahoe, CA"
+  slug: lake-tahoe-ca
+  path: 2026/lake-tahoe-ca
+  date: "2026-12"
+  lat: 39.23643
+  lon: -120.02789
+  photos:
+  - file: 20261205-093436
+    w: 2048
+    h: 1536
+    caption: ""
+  - file: 20261205-093502
+    w: 2048
+    h: 1536
+    caption: ""
+  - file: 20261205-095738
+    w: 1536
+    h: 2048
+    caption: ""
+- year: 2026
+  place: "Coalinga, CA"
+  slug: coalinga-ca
+  path: 2026/coalinga-ca
+  date: "2026-12"
+  lat: 36.3495
+  lon: -120.31686
+  photos:
+  - file: 20261201-084249-0
+    w: 2048
+    h: 1536
+    caption: "Drive home"
+- year: 2026
+  place: "Petrified Forest National Park, AZ"
+  slug: petrified-forest-national-park-az
+  path: 2026/petrified-forest-national-park-az
+  date: "2026-11"
+  lat: 35.08111
+  lon: -109.78345
+  photos:
+  - file: 20261130-105455
+    w: 2048
+    h: 1536
+    caption: "Painted Desert"
+- year: 2026
+  place: "Horseshoe Bend, AZ"
+  slug: horseshoe-bend-az
+  path: 2026/horseshoe-bend-az
+  date: "2026-11"
+  lat: 36.88
+  lon: -111.5107
+  photos:
+  - file: 20261129-112148
+    w: 1536
+    h: 2048
+    caption: ""
+  - file: 20261129-115453
+    w: 1536
+    h: 2048
+    caption: ""
+- year: 2026
+  place: "Lower Antelope Canyon, AZ"
+  slug: lower-antelope-canyon-az
+  path: 2026/lower-antelope-canyon-az
+  date: "2026-11"
+  lat: 36.9026
+  lon: -111.4125
+  photos:
+  - file: 20261129-101753-1
+    w: 1494
+    h: 2048
+    caption: ""
+- year: 2026
+  place: "Grand Canyon, AZ"
+  slug: grand-canyon-az
+  path: 2026/grand-canyon-az
+  date: "2026-11"
+  lat: 36.062
+  lon: -112.1462
+  photos:
+  - file: 20261128-124847
+    w: 1536
+    h: 2048
+    caption: ""
+  - file: 20261128-170347-2
+    w: 2048
+    h: 1469
+    caption: "Sunset near Valle"
+- year: 2026
+  place: "Saguaro Lake, AZ"
+  slug: saguaro-lake-az
+  path: 2026/saguaro-lake-az
+  date: "2026-11"
+  lat: 33.57628
+  lon: -111.53824
+  photos:
+  - file: 20261127-150453
+    w: 2048
+    h: 1536
+    caption: ""
+- year: 2026
+  place: "Livermore, CA"
+  slug: livermore-ca
+  path: 2026/livermore-ca
+  date: "2026-11"
+  lat: 37.6769
+  lon: -121.8044
+  photos:
+  - file: 20261114-064026
+    w: 2048
+    h: 1536
+    caption: "Sunrise over Livermore"
+  - file: 20261204-133113
+    w: 1536
+    h: 2048
+    caption: "Fall colors"
+- year: 2026
+  place: "Rocky Mountain National Park, CO"
+  slug: rocky-mountain-national-park-co
+  path: 2026/rocky-mountain-national-park-co
+  date: "2026-10"
+  lat: 40.31386
+  lon: -105.64916
+  photos:
+  - file: 20261029-071242-1
+    w: 2048
+    h: 1434
+    caption: ""
+- year: 2026
+  place: "Denver, CO"
+  slug: denver-co
+  path: 2026/denver-co
+  date: "2026-10"
+  lat: 39.7527
+  lon: -104.99978
+  photos:
+  - file: 20261028-190122
+    w: 2048
+    h: 1536
+    caption: "Union Station"
+- year: 2026
+  place: "Red Rocks Park, CO"
+  slug: red-rocks-park-co
+  path: 2026/red-rocks-park-co
+  date: "2026-10"
+  lat: 39.66962
+  lon: -105.2057
+  photos:
+  - file: 20261028-175010
+    w: 2048
+    h: 1536
+    caption: ""
+- year: 2026
+  place: "Garden of the Gods, CO"
+  slug: garden-of-the-gods-co
+  path: 2026/garden-of-the-gods-co
+  date: "2026-10"
+  lat: 38.86777
+  lon: -104.89109
+  photos:
+  - file: 20261025-134133-1
+    w: 2048
+    h: 1457
+    caption: ""
+- year: 2026
+  place: "Block Island, RI"
+  slug: block-island-ri
+  path: 2026/block-island-ri
+  date: "2026-10"
+  lat: 41.15129
+  lon: -71.56615
+  photos:
+  - file: 20261011-134140
+    w: 2048
+    h: 1536
+    caption: ""
+  - file: 20261011-143733
+    w: 2048
+    h: 1536
+    caption: ""
+- year: 2026
+  place: "Lake Willoughby, VT"
+  slug: lake-willoughby-vt
+  path: 2026/lake-willoughby-vt
+  date: "2026-10"
+  lat: 44.71714
+  lon: -72.03089
+  photos:
+  - file: 20261009-181610
+    w: 2048
+    h: 1536
+    caption: ""
+- year: 2026
+  place: "Franconia Notch, NH"
+  slug: franconia-notch-nh
+  path: 2026/franconia-notch-nh
+  date: "2026-10"
+  lat: 44.1075
+  lon: -71.6826
+  photos:
+  - file: 20261009-162724-1
+    w: 2048
+    h: 1472
+    caption: ""
+- year: 2026
+  place: "Newport, RI"
+  slug: newport-ri
+  path: 2026/newport-ri
+  date: "2026-10"
+  lat: 41.45244
+  lon: -71.34625
+  photos:
+  - file: 20261003-110155
+    w: 2048
+    h: 1536
+    caption: ""
+- year: 2026
+  place: "No. 9 Coal Mine, Lansford, PA"
+  slug: no-9-coal-mine-lansford-pa
+  path: 2026/no-9-coal-mine-lansford-pa
+  date: "2026-10"
+  lat: 40.82872
+  lon: -75.89701
+  photos:
+  - file: 20261001-114205
+    w: 1536
+    h: 2048
+    caption: ""
+- year: 2026
+  place: "Boston, MA"
+  slug: boston-ma
+  path: 2026/boston-ma
+  date: "2026-09"
+  lat: 42.36032
+  lon: -71.05219
+  photos:
+  - file: 20260926-124513
+    w: 2048
+    h: 1536
+    caption: ""
+- year: 2026
+  place: "Watch Hill, RI"
+  slug: watch-hill-ri
+  path: 2026/watch-hill-ri
+  date: "2026-09"
+  lat: 41.30539
+  lon: -71.85743
+  photos:
+  - file: 20260924-182558
+    w: 2048
+    h: 1536
+    caption: ""
+- year: 2026
+  place: "Point Reyes, CA"
+  slug: point-reyes-ca
+  path: 2026/point-reyes-ca
+  date: "2026-09"
+  lat: 37.9964
+  lon: -123.021
+  photos:
+  - file: 20260919-092630
+    w: 2048
+    h: 1536
+    caption: "Tule elk in the fog"
+  - file: 20260920-154435
+    w: 2048
+    h: 1536
+    caption: ""
+- year: 2026
+  place: "Briones Regional Park, CA"
+  slug: briones-regional-park-ca
+  path: 2026/briones-regional-park-ca
+  date: "2026-09"
+  lat: 37.97847
+  lon: -122.15244
+  photos:
+  - file: 20260905-101506
+    w: 1536
+    h: 2048
+    caption: ""
+- year: 2026
+  place: "Las Vegas, NV"
+  slug: las-vegas-nv
+  path: 2026/las-vegas-nv
+  date: "2026-07"
+  lat: 36.10788
+  lon: -115.16559
+  photos:
+  - file: 20260704-195859
+    w: 2048
+    h: 1536
+    caption: "The Sphere"
+- year: 2026
+  place: "Valley of Fire, NV"
+  slug: valley-of-fire-nv
+  path: 2026/valley-of-fire-nv
+  date: "2026-07"
+  lat: 36.4135
+  lon: -114.5473
+  photos:
+  - file: 20260704-113801
+    w: 2048
+    h: 1536
+    caption: ""
+- year: 2026
+  place: "Seven Magic Mountains, NV"
+  slug: seven-magic-mountains-nv
+  path: 2026/seven-magic-mountains-nv
+  date: "2026-07"
+  lat: 35.83867
+  lon: -115.27107
+  photos:
+  - file: 20260703-091325
+    w: 2048
+    h: 1536
+    caption: ""
+- year: 2026
+  place: "Mission Peak, CA"
+  slug: mission-peak-ca
+  path: 2026/mission-peak-ca
+  date: "2026-06"
+  lat: 37.51268
+  lon: -121.88137
+  photos:
+  - file: 20260620-111125
+    w: 2048
+    h: 1536
+    caption: ""
+- year: 2026
+  place: "Grand Teton National Park, WY"
+  slug: grand-teton-national-park-wy
+  path: 2026/grand-teton-national-park-wy
+  date: "2026-05"
+  lat: 43.7534
+  lon: -110.624
+  photos:
+  - file: 20260510-200114
+    w: 2048
+    h: 1536
+    caption: ""
+  - file: 20260511-073649
+    w: 1536
+    h: 2048
+    caption: ""
+  - file: 20260511-102342
+    w: 2048
+    h: 1536
+    caption: "Oxbow Bend"
+  - file: 20260511-110034
+    w: 2048
+    h: 1536
+    caption: "Snake River Overlook"
+- year: 2026
+  place: "Yellowstone National Park, WY"
+  slug: yellowstone-national-park-wy
+  path: 2026/yellowstone-national-park-wy
+  date: "2026-05"
+  lat: 44.56603
+  lon: -110.72465
+  photos:
+  - file: 20260509-122141
+    w: 1536
+    h: 2048
+    caption: ""
+  - file: 20260510-083037
+    w: 2048
+    h: 1536
+    caption: ""
+  - file: 20260510-085342
+    w: 2048
+    h: 1536
+    caption: ""
+  - file: 20260510-144910
+    w: 2048
+    h: 1536
+    caption: ""
+- year: 2026
+  place: "City of Rocks, ID"
+  slug: city-of-rocks-id
+  path: 2026/city-of-rocks-id
+  date: "2026-05"
+  lat: 42.11155
+  lon: -113.66411
+  photos:
+  - file: 20260508-184351
+    w: 2048
+    h: 1536
+    caption: ""
+  - file: 20260508-185354
+    w: 2048
+    h: 1536
+    caption: ""
+  - file: 20260508-194013
+    w: 1536
+    h: 2048
+    caption: ""
+- year: 2026
+  place: "San Jose, CA"
+  slug: san-jose-ca
+  path: 2026/san-jose-ca
+  date: "2026-04"
+  lat: 37.33552
+  lon: -121.88845
+  photos:
+  - file: 20260425-183800
+    w: 2048
+    h: 946
+    caption: "Ismo show"
+- year: 2026
+  place: "Brushy Peak, Livermore, CA"
+  slug: brushy-peak-livermore-ca
+  path: 2026/brushy-peak-livermore-ca
+  date: "2026-04"
+  lat: 37.76474
+  lon: -121.71138
+  photos:
+  - file: 20260418-101911
+    w: 2048
+    h: 1536
+    caption: ""
+- year: 2026
+  place: "Sequoia National Park, CA"
+  slug: sequoia-national-park-ca
+  path: 2026/sequoia-national-park-ca
+  date: "2026-04"
+  lat: 36.58144
+  lon: -118.75135
+  photos:
+  - file: 20260412-142026
+    w: 946
+    h: 2048
+    caption: ""
+- year: 2026
+  place: "Owens Valley, CA"
+  slug: owens-valley-ca
+  path: 2026/owens-valley-ca
+  date: "2026-04"
+  lat: 36.36533
+  lon: -117.8948
+  photos:
+  - file: 20260412-064148
+    w: 2048
+    h: 1536
+    caption: ""
+- year: 2026
+  place: "Death Valley National Park, CA"
+  slug: death-valley-national-park-ca
+  path: 2026/death-valley-national-park-ca
+  date: "2026-04"
+  lat: 36.28572
+  lon: -116.8264
+  photos:
+  - file: 20260411-123443
+    w: 2048
+    h: 1536
+    caption: "Devil's Golf Course"
+- year: 2026
+  place: "Yosemite Valley, CA"
+  slug: yosemite-valley-ca
+  path: 2026/yosemite-valley-ca
+  date: "2026-04"
+  lat: 37.71578
+  lon: -119.67709
+  photos:
+  - file: 20260410-140343
+    w: 1536
+    h: 2048
+    caption: "Tunnel View"
+- year: 2026
+  place: "Death Valley National Park, CA"
+  slug: death-valley-national-park-ca-2
+  path: 2026/death-valley-national-park-ca-2
+  date: "2026-02"
+  lat: 36.2308
+  lon: -116.7734
+  photos:
+  - file: 20260214-171401-1
+    w: 2048
+    h: 1536
+    caption: "Camping in Panamint Valley"
+  - file: 20260215-115148
+    w: 1536
+    h: 2048
+    caption: "Salt at Badwater Basin"
+- year: 2026
+  place: "Livermore, CA"
+  slug: livermore-ca-2
+  path: 2026/livermore-ca-2
+  date: "2026-01"
+  lat: 37.67384
+  lon: -121.77879
+  photos:
+  - file: 20260127-164030
+    w: 2048
+    h: 1536
+    caption: ""
+- year: 2026
+  place: "Dhaka, Bangladesh"
+  slug: dhaka-bangladesh
+  path: 2026/dhaka-bangladesh
+  date: "2026-01"
+  lat: 23.87472
+  lon: 90.39583
+  photos:
+  - file: 20260110-194928
+    w: 2048
+    h: 946
+    caption: "Dinner in Dhaka"
+  - file: 20260113-153543
+    w: 1536
+    h: 2048
+    caption: "Street food"
+  - file: 20260122-142835
+    w: 2048
+    h: 1536
+    caption: ""

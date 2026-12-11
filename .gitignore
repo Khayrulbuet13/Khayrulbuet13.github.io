@@ -4,3 +4,7 @@
 public/
 resources/_gen/
 .lavish/
+.scratch/
+.env
+__pycache__/
+.wrangler/

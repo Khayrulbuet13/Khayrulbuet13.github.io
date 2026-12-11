@@ -16,15 +16,21 @@ menu:
         - name: Papers
           url: papers/
           weight: 2
+        - name: Photos
+          url: photos/
+          weight: 3
         - name: Blog
           url: https://medium.com/@khayrul-rules
           target: "_blank"
+          weight: 4
         - name: Contact
           url: contact/
+          weight: 5
 
 params:
     description: "Hi, I'm Khayrul, Staff Scientist at Lawrence Livermore National Laboratory (LLNL), where I build computer vision systems for the National Ignition Facility (NIF). What I love most is taking a messy real-world imaging problem and turning it into a model that runs in production and helps the people who use it every day. When I'm away from the screen, you'll find me traveling, camping, hiking, or out with my camera taking photos of nature."
     author: Khayrul Islam
+    photosBaseURL: "https://img.khayrul.me/"
     # Google Analytics: enable via top-level `services.googleAnalytics.ID: G-XXXXX`
     # (not a params key). Also relax the CSP in layouts/partials/extend_head.html
     # (script-src + connect-src) or GA will be blocked.
