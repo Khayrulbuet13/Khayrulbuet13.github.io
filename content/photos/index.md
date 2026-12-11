@@ -1,7 +1,7 @@
 ---
 title: "Photos"
 layout: photos
-summary: "A few favorite photos from my trips, camping and hikes, one year at a time."
+summary: "My travel diary: places I've been and the photos I still smile at."
 ---
 
-These are a few of my favorite photos from trips, camping and hikes, one year at a time. Tap a dot on the map to jump to a trip, or tap any photo to see it full size.
+Give me a free weekend and I'll be on the road to a trail, a lake, or a campsite. This page is my travel diary. Every dot on the map is a place I've been, and each month below holds a few photos I still smile at.

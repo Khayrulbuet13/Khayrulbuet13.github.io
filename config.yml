@@ -67,6 +67,8 @@ params:
             #   url: CV.pdf
             - name: Papers
               url: papers/
+            - name: Photos
+              url: photos/
             - name: Tags
               url: tags/
             - name: Archive
