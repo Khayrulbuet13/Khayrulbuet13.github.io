@@ -32,7 +32,6 @@ Before you begin, ensure you have the following installed:
 
 The main content pages are located in the `content/` directory:
 
-- **CV**: Edit `content/cv/index.md`
 - **Contact Information**: Edit `content/contact/index.md`
 - **Office Hours**: Edit `content/officehours.md`
 - **Location**: Edit `content/location.md`
@@ -103,7 +102,7 @@ Projects are stored in the `content/projects/` directory, with each project in i
 
 Static files (images, PDFs, etc.) that are not associated with specific content should be placed in the `static/` directory:
 
-- **CV PDF**: Replace `static/CV.pdf` with your updated CV
+- **CV PDF**: Replace `static/cv.pdf` with your updated CV
 - **Profile Picture**: Replace `static/Khayrul.jpg` with your updated photo
 - **Favicon**: Update favicon files in the `static/` directory if needed
 

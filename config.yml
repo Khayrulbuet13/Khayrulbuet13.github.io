@@ -23,7 +23,7 @@ menu:
           url: contact/
 
 params:
-    description: "I'm a Postdoctoral Researcher at Lawrence Livermore National Laboratory (LLNL), working with the Nuclear Fusion Signal Processing and Control group on computer vision for real-time diagnostic systems. I enjoy the full CV and ML pipeline, from designing deep learning models to deploying them for high-performance, microsecond-level inference. I earned my Ph.D. in Mechanical Engineering from Lehigh University, where my research focused on machine-learning-based microfluidic computer vision and design optimization. Outside of work, I enjoy hiking, exploring new trails, and watching movies in my free time."
+    description: "Hi, I'm Khayrul, Staff Scientist at Lawrence Livermore National Laboratory (LLNL), where I build computer vision systems for the National Ignition Facility (NIF). What I love most is taking a messy real-world imaging problem and turning it into a model that runs in production and helps the people who use it every day. When I'm away from the screen, you'll find me traveling, camping, hiking, or out with my camera taking photos of nature."
     author: Khayrul Islam
     # Google Analytics: enable via top-level `services.googleAnalytics.ID: G-XXXXX`
     # (not a params key). Also relax the CSP in layouts/partials/extend_head.html
@@ -51,7 +51,7 @@ params:
     profileMode:
           enabled: true
           title: Khayrul Islam # Bold name on homepage
-          subtitle: "I'm a Postdoctoral Researcher at [Lawrence Livermore National Laboratory (LLNL)](https://www.llnl.gov/), working with the Nuclear Fusion Signal Processing and Control group on computer vision for real-time diagnostic systems. I enjoy the full CV and ML pipeline, from designing deep learning models to deploying them for high-performance, microsecond-level inference. I earned my Ph.D. in Mechanical Engineering from Lehigh University, where my research focused on machine-learning-based microfluidic computer vision and design optimization. Outside of work, I enjoy hiking, exploring new trails, and watching movies in my free time."
+          subtitle: "Hi, I'm Khayrul, a Staff Scientist at [Lawrence Livermore National Laboratory (LLNL)](https://www.llnl.gov/), where I build computer vision systems for the National Ignition Facility (NIF). What I love most is taking a messy real-world imaging problem and turning it into a model that runs in production and helps the people who use it every day. When I'm away from the screen, you'll find me traveling, camping, hiking, or out with my camera taking photos of nature."
           imageUrl: "Khayrul.jpg"
           imageWidth: 160
           imageHeight: 160
