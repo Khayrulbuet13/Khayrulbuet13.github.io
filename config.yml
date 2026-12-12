@@ -57,7 +57,7 @@ params:
     profileMode:
           enabled: true
           title: Khayrul Islam # Bold name on homepage
-          subtitle: "Hi, I'm Khayrul, a Staff Scientist at [Lawrence Livermore National Laboratory (LLNL)](https://www.llnl.gov/), where I build computer vision systems for the National Ignition Facility (NIF). What I love most is taking a messy real-world imaging problem and turning it into a model that runs in production and helps the people who use it every day. When I'm away from the screen, you'll find me traveling, camping, hiking, or out with my camera taking photos of nature."
+          subtitle: "Hi, I'm Khayrul, Staff Scientist at [Lawrence Livermore National Laboratory (LLNL)](https://www.llnl.gov/), where I build computer vision systems for the National Ignition Facility (NIF). What I love most is taking a messy real-world imaging problem and turning it into a model that runs in production and helps the people who use it every day. When I'm away from the screen, you'll find me traveling, camping, hiking, or out with my camera taking photos of nature."
           imageUrl: "Khayrul.jpg"
           imageWidth: 160
           imageHeight: 160
